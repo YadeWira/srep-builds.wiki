@@ -4,6 +4,23 @@ Each change is a patch in `build/patch_srep.py`, applied to a scratch copy at bu
 each was measured. Full detail: `TOOL-FIXES.md`, `OMEGA-IMPROVEMENTS.md` and `CHANGELOG.md` in
 the repository.
 
+## 3.98
+
+Found by fuzzing the encoder (`build/encfuzz.py`) and calling the library many times
+(`tests/lib_loop.c`). Archives made with options that worked before are byte-identical to 3.97's.
+
+| Problem | Effect | Fix |
+|---|---|---|
+| `-m3` with `-c` smaller than `-l` (upstream) | archive written, "broken compressed data" on decode | rounded format only when L is a multiple of the stored minimum (patch 35) |
+| `-l` not a power of 2 with `-m3`/`-m4` (upstream warned "may be corrupt") | same | L rounded down to a power of 2, as `-m5` did (35) |
+| `-m1`/`-m2` with `-l` above 512 and `-c` (upstream) | same | lengths stored against the chunker's own minimum (37) |
+| `-m3` with a block not a multiple of the chunk (upstream) | checksum error on decode | block rounded to whole chunks (43) |
+| `-index=F` | never worked with index-LZ; broken for `f`/`o` since 3.96; a failed decode deleted the index | match list read from the index (31, 32, 33) |
+| `-m5 -l<16`, `-l<16`, `-aX/Y` outside 1..64 or above L, `-b` without a unit past 4 GB | division by zero, overruns, garbage | values bounded (38, 39, 40, 42) |
+| `-b` above 8 MB | archive did not decode without the same `-b` | read from the first block; a pipe's error names the `-b` (42) |
+| UBSan: `lb(0)`, shift by 32 in the slice hash, unaligned VMAC/SipHash | undefined; real matches turned away | (29, 30, 34, 36) |
+| libsrep, many calls | every call kept its buffers and a descriptor | each run frees what it allocated (41) |
+
 ## 3.96
 
 | Problem | Effect | Fix |

@@ -28,7 +28,13 @@ command-line fixes; the 32-bit, arm64 (qemu) and Windows (wine) builds against t
 both ways; the XP import table; golden archives from Linux x86-64; and a probe build
 (`SREP_RACE_PROBE`) that holds 3.94's digest race open, where every archive must still decode;
 3.96's checks (no files left after errors and signals, `--verify`, `--seed=`, same file, changed
-input, closed pipe, damaged headers) and 600 cases of `build/fuzz.py` on the build under test.
+input, closed pipe, damaged headers) and 600 cases of `build/fuzz.py` on the build under test;
+3.98's checks (every option combination that wrote an archive srep could not decode, `-index=F`
+with every method, `-b` above 8 MB, the library over many calls). 330 checks.
+
+`build/encfuzz.py <srep> <workdir> <cases> [jobs]` fuzzes the encoder: odd inputs, random
+options, every archive decoded by file, pipe and `--verify`. Run it on an ASan/UBSan build, and
+keep the jobs well below the core count: each case can take hundreds of MB.
 It ends with md5 fingerprints of seeded archives, to compare platforms.
 
 ## CI
