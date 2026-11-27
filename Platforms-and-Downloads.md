@@ -10,6 +10,7 @@ From [Releases](https://github.com/YadeWira/srep-builds/releases/latest):
 | `srep.exe` | Windows x64, 7 or later | wine (CI, locally); real Windows 7 (3.94) |
 | `srep-x86.exe` | Windows x86, **XP** or later | wine; real Windows XP (3.95, 3.96) and 7 (3.94) |
 | `srep-macos` | macOS arm64 (Apple Silicon) | CI on an Apple Silicon runner |
+| `libsrep.so`, `libsrep32.so`, `libsrep-arm64.so`, `srep.dll`, `srep-x86.dll`, `libsrep.dylib` | the library, per platform (3.97+) | tested against the program; ytool on real Windows 10 |
 
 `SHA256SUMS.txt` lists the hashes. On Linux and macOS, `chmod +x` after downloading. The macOS
 binary is not signed: `xattr -d com.apple.quarantine srep-macos`.

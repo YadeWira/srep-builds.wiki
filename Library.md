@@ -1,0 +1,27 @@
+# Library (libsrep)
+
+Since 3.97, srep also comes as a library: `libsrep.so` (Linux), `srep.dll` (Windows),
+`libsrep.dylib` (macOS), with the header `srep_lib.h`.
+
+```c
+int srep_run (int argc, char **argv, intptr_t in_handle, intptr_t out_handle, intptr_t err_handle);
+const char *srep_version (void);   /* "SREP 3.97 (3.93a + ytool fixes)" */
+```
+
+`srep_run` runs srep's own command line (`argv[0]` ignored) inside the calling program, with the
+program's options, archives and exit codes (0 done, 1 warnings, 2 command line, 3 I/O, 4 bad data,
+5 memory). A file name `-` means the handles given: POSIX file descriptors, or Windows HANDLEs.
+`err_handle` gets what the program writes on stderr; `-1` discards it, or opens the null device for
+input/output. The library closes the three handles before it returns, as a child process does.
+
+- A damaged archive or any other error returns its exit code; it never ends the caller. The output
+  and temporary files are removed, as the program does.
+- Calls run one at a time: concurrent calls wait (srep keeps global state).
+- The library leaves signals and the environment alone: `--seed=` works per call.
+- It writes the program's bytes: with the same seed, the same archive.
+
+**ytool** (0.9.9c and later) uses the library when it is next to ytool, before the program, even
+when both are there.
+
+Build: `bash build/build.sh lib` (also `lib32`, `libarm64`, `libmacos`, `libwin64`, `libwin32`).
+Tests: `tests/lib_test.c`, run by `tests/run.sh` against the program.

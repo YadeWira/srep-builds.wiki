@@ -2,7 +2,7 @@
 
 Personal builds of **SREP**, the huge-dictionary LZ77 preprocessor by **Bulat Ziganshin**,
 made for [ytool](https://github.com/YadeWira/ytool) (`-dd1`..`-dd5`). Current version:
-**3.96** = SREP 3.93a beta (October 2014) + fixes, more platforms, a newer command line. The
+**3.97** = SREP 3.93a beta (October 2014) + fixes, more platforms, a newer command line. The
 archive format is the same as 3.93a's.
 
 **SREP is not mine.** "Copyright (C) 2009-2014 Bulat Ziganshin. All rights reserved." No
@@ -10,6 +10,8 @@ licence is granted here. If Bulat Ziganshin wishes it, the repository will be ma
 removed.
 
 ## Pages
+
+- [Library](Library): srep as a library (libsrep), since 3.97
 
 - [Platforms and Downloads](Platforms-and-Downloads): six builds, what each was checked on.
 - [Command Line](Command-Line): the options, old and new.
