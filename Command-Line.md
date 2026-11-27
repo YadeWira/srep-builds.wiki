@@ -5,14 +5,21 @@ Every option of SREP 3.93a works as before. 3.95 adds `-h`/`--help`/`-?`, `--ver
 refuses to compress a file that already is a srep archive (3.93a compressed it again, with exit 0,
 when `-d` was forgotten).
 
+3.96 adds `--verify` (decode and check every checksum, writing nothing) and `--seed=HEX` (the
+hash key, as `SREP_SEED_HEX`: 64 hex digits cover every hash, a shorter seed is an error). A
+failed run removes its output and temporary files; the same file under another name is refused
+as the output; an input that changes while being compressed is an error; a closed pipe is
+exit 3.
+
 ```
-SREP 3.95 (3.93a + ytool fixes) (November 26, 2026)
+SREP 3.96 (3.93a + ytool fixes) (November 26, 2026)
 Huge-dictionary LZ77 preprocessor by Bulat Ziganshin. Builds: https://github.com/YadeWira/srep-builds
 
 Usage:
   srep [options] infile [outfile]      compress (outfile: infile.srep)
   srep -d [options] infile [outfile]   decompress (infile.srep -> infile)
   srep -i infile.srep                  show what an archive holds
+  srep --verify infile.srep            decode and check it, writing nothing
   "-" is stdin/stdout. With both redirected and no file names, srep reads
   stdin and writes stdout.
 
@@ -45,20 +52,23 @@ Matching:
 Decompression memory:
   -mem<N>       RAM for future-LZ/index-LZ decode [75%]: -mem600mb, -mem75%-600mb
   -m<BYTES>     keep no match longer than BYTES in memory (reread it)
-  -vmfile=F     spill file [srep-virtual-memory.tmp]; -vmblock=<N> its block size [8mb]
+  -vmfile=F     spill file [srep-virtual-memory-3277767.tmp]; -vmblock=<N> its block size [8mb]
 
 Files:
-  -temp=[F]     copy of the input when compressing stdin [srep-data.tmp]
+  -temp=[F]     copy of the input when compressing stdin [srep-data-3277767.tmp]
   -index=F      keep the match index in a separate file
   -delete       delete the input after success
   --recompress  compress a file that already is a srep archive
+  A run that fails removes its output and temporary files.
 
 Checksums:
   -hash=NAME    one per block, NAME: vmac(default)/siphash/md5/sha1/sha512 [vmac]
   -hash-        none
+  --seed=HEX    the hash key instead of a random one, so the same input gives
+                the same archive (64 hex digits cover every hash; also SREP_SEED_HEX)
 
 Other:
-  -d, --decompress   -i, --info   -h, --help   -V, --version
+  -d, --decompress   -i, --info   --verify   -h, --help   -V, --version
   -mmap, -slp[+|-]   memory-mapped matching, large pages
   -s, -s+, -s-, -s<X.Y>  progress: a new line each time / every 0.2 s /
                 never / every X.Y s

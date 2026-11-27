@@ -4,6 +4,23 @@ Each change is a patch in `build/patch_srep.py`, applied to a scratch copy at bu
 each was measured. Full detail: `TOOL-FIXES.md`, `OMEGA-IMPROVEMENTS.md` and `CHANGELOG.md` in
 the repository.
 
+## 3.96
+
+| Problem | Effect | Fix |
+|---|---|---|
+| A 0-length match in damaged data | crash: it is the decoder's own "block on disk" mark (`fseek` on NULL, or an invalid chunk) | refused as bad data |
+| Format v1 header with minimum match 0 | division by zero | refused |
+| A damaged block header of two zero words | **exit 0** with a short or empty output: read as the end of the archive | the end must be where the index or the file ends |
+| A damaged hash number or size | **exit 0, nothing checked**: one line on stderr | an error; `-hash-` decodes without checking |
+| An error, Ctrl+C or SIGTERM | partial output, `-temp=` copy, index and spill left behind | all removed |
+| Default temporary files | fixed names, shared by two runs in one folder | the process ID in the name |
+| `srep a ./a`, a hard link, `A`/`a` on Windows | the input truncated before being read | refused |
+| The input changes during compression | an archive mixing both versions, exit 0 | an error |
+| A reader closes the pipe | killed by SIGPIPE, no message | exit 3 with a message |
+
+The first four were found by `build/fuzz.py`: mutated archives of every method, decoded under
+ASan/UBSan (20,000 cases on 3.95). After the fixes, 100,000 cases: no crash, hang or silent pass.
+
 ## 3.95
 
 | Problem | Effect | Fix |

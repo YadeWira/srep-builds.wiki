@@ -8,7 +8,7 @@ From [Releases](https://github.com/YadeWira/srep-builds/releases/latest):
 | `srep32` | Linux x86, static | CI and locally |
 | `srep-arm64` | Linux arm64, static | CI on a native arm64 runner; qemu locally |
 | `srep.exe` | Windows x64, 7 or later | wine (CI, locally); real Windows 7 (3.94) |
-| `srep-x86.exe` | Windows x86, **XP** or later | wine; real Windows XP (3.95) and 7 (3.94) |
+| `srep-x86.exe` | Windows x86, **XP** or later | wine; real Windows XP (3.95, 3.96) and 7 (3.94) |
 | `srep-macos` | macOS arm64 (Apple Silicon) | CI on an Apple Silicon runner |
 
 `SHA256SUMS.txt` lists the hashes. On Linux and macOS, `chmod +x` after downloading. The macOS

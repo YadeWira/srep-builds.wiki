@@ -21,12 +21,14 @@ bash tests/run.sh quick         # without the race probe, wine and qemu
 SREP=path/to/srep bash tests/run.sh
 ```
 
-256 checks with every build present: round-trips of `-m0`..`-m5` × `""`/`f`/`o` on seven inputs
+288 checks with every build present: round-trips of `-m0`..`-m5` × `""`/`f`/`o` on seven inputs
 through files and pipes; every hash; small blocks and many threads; reproducibility with
 `SREP_SEED_HEX`; damaged and truncated archives must fail with a non-zero exit; the option and
 command-line fixes; the 32-bit, arm64 (qemu) and Windows (wine) builds against the 64-bit one,
 both ways; the XP import table; golden archives from Linux x86-64; and a probe build
-(`SREP_RACE_PROBE`) that holds 3.94's digest race open, where every archive must still decode.
+(`SREP_RACE_PROBE`) that holds 3.94's digest race open, where every archive must still decode;
+3.96's checks (no files left after errors and signals, `--verify`, `--seed=`, same file, changed
+input, closed pipe, damaged headers) and 600 cases of `build/fuzz.py` on the build under test.
 It ends with md5 fingerprints of seeded archives, to compare platforms.
 
 ## CI
