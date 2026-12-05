@@ -11,7 +11,8 @@ Without it, ytool says so and uses its in-memory `-dd`.
 **From ytool 0.9.9j**, one option chooses srep and carries its parameters: `-srep` (method 3),
 `-srep:m5`, `-srep:m5:l64:a1`. `-dd1`..`-dd5` with `-sp<a:b>` still work and give the same
 `.ytp`; next to `-srep` they are ignored with a warning. In decode, `-srep:mem600mb` passes
-decode options.
+decode options. A block above 8 MB (`-srep:m3:b16mb`) needs srep 4.01 or later, which decodes it
+through ytool's pipe; with an older srep, ytool 0.9.9j refuses it at precomp.
 
 Since ytool 0.9.9b (development after 0.9.9a):
 

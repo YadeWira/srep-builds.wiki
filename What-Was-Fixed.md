@@ -4,6 +4,12 @@ Each change is a patch in `build/patch_srep.py`, applied to a scratch copy at bu
 each was measured. Full detail: `TOOL-FIXES.md`, `OMEGA-IMPROVEMENTS.md` and `CHANGELOG.md` in
 the repository.
 
+## 4.01
+
+A block above 8 MB (`-b16mb`) decodes through a pipe. srep does not record `-b`; 3.98 read the
+first block's size from a file, but through a pipe srep stopped with "decode with that -b", and
+ytool decodes srep through a pipe. The decoder's buffers now grow to the block's size (up to 1 GB).
+
 ## 4.00
 
 A review of the options (for ytool's `-srep:m#:...`). Same bytes as 3.99.
