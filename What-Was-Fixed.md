@@ -4,6 +4,22 @@ Each change is a patch in `build/patch_srep.py`, applied to a scratch copy at bu
 each was measured. Full detail: `TOOL-FIXES.md`, `OMEGA-IMPROVEMENTS.md` and `CHANGELOG.md` in
 the repository.
 
+## 4.00
+
+A review of the options (for ytool's `-srep:m#:...`). Same bytes as 3.99.
+
+| Command | 3.99 | 4.00 |
+|---|---|---|
+| `-m9`, `-m6f` | method 3, and `-m9` read as "keep no match longer than 9 bytes"; exit 0 | error, exit 2 |
+| `-hash=foo` | `Invalid option` | names the hashes |
+| `--temp=F`, `--hash=`, `--mem...` | `Invalid option` | the same as `-temp=F` etc. |
+| `-s1.5gb` | a 1.5 s progress interval, size left at 25 GB | error |
+
+## 3.99
+
+A closed stderr (FreeArc's `<stdin> <stdout>` mode) no longer corrupts the archive on Linux and
+macOS: srep's messages went into its temporary copy of stdin.
+
 ## 3.98
 
 Found by fuzzing the encoder (`build/encfuzz.py`) and calling the library many times

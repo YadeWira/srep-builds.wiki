@@ -11,8 +11,13 @@ failed run removes its output and temporary files; the same file under another n
 as the output; an input that changes while being compressed is an error; a closed pipe is
 exit 3.
 
+4.00 stops reading a wrong option as something else: `-m6` .. `-m9` are errors (they were taken
+as `-m<BYTES>`, a size), `-s1.5gb` is a size error (it was a 1.5 s progress interval), `-hash=foo`
+names the hashes srep has, and every long option takes one dash or two (`--temp=`, `--hash=`,
+`--mem...`, as OSREP spells `--temp=`).
+
 ```
-SREP 3.96 (3.93a + ytool fixes) (November 26, 2026)
+SREP 4.00 (3.93a + ytool fixes) (December 4, 2026)
 Huge-dictionary LZ77 preprocessor by Bulat Ziganshin. Builds: https://github.com/YadeWira/srep-builds
 
 Usage:
@@ -51,15 +56,16 @@ Matching:
 
 Decompression memory:
   -mem<N>       RAM for future-LZ/index-LZ decode [75%]: -mem600mb, -mem75%-600mb
-  -m<BYTES>     keep no match longer than BYTES in memory (reread it)
-  -vmfile=F     spill file [srep-virtual-memory-3277767.tmp]; -vmblock=<N> its block size [8mb]
+  -m<BYTES>     keep no match longer than BYTES in memory (reread it): -m100mb
+  -vmfile=F     spill file [srep-virtual-memory-<pid>.tmp]; -vmblock=<N> its block size [8mb]
 
 Files:
-  -temp=[F]     copy of the input when compressing stdin [srep-data-3277767.tmp]
+  -temp=[F]     copy of the input when compressing stdin [srep-data-<pid>.tmp]
   -index=F      keep the match index in a separate file
   -delete       delete the input after success
   --recompress  compress a file that already is a srep archive
   A run that fails removes its output and temporary files.
+  Long options take one dash or two: -temp= or --temp=, --hash=, --mem...
 
 Checksums:
   -hash=NAME    one per block, NAME: vmac(default)/siphash/md5/sha1/sha512 [vmac]
