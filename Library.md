@@ -16,6 +16,8 @@ input/output. The library closes the three handles before it returns, as a child
 
 - A damaged archive or any other error returns its exit code; it never ends the caller. The output
   and temporary files are removed, as the program does.
+- Windows (4.02): file names in UTF-8. A name that is not valid UTF-8 is read in the ANSI code
+  page, as 4.01 took them; ASCII names are the same either way.
 - Calls run one at a time: concurrent calls wait (srep keeps global state).
 - The library leaves signals and the environment alone: `--seed=` works per call.
 - It writes the program's bytes: with the same seed, the same archive.

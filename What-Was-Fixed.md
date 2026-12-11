@@ -4,6 +4,14 @@ Each change is a patch in `build/patch_srep.py`, applied to a scratch copy at bu
 each was measured. Full detail: `TOOL-FIXES.md`, `OMEGA-IMPROVEMENTS.md` and `CHANGELOG.md` in
 the repository.
 
+## 4.02
+
+Windows: file names in any script. srep read its command line in the ANSI code page and opened
+files with `fopen`, so a name in Japanese, Cyrillic or with an emoji could not be opened. The
+program now rebuilds its arguments in UTF-8 from `GetCommandLineW`, and every name goes through the
+Unicode API (`_wfopen`, `_wremove`, `_wstati64`, `CreateFileW`, `SetConsoleTitleW`). The library
+takes UTF-8 and reads a name that is not valid UTF-8 in the ANSI code page, as 4.01 callers pass.
+
 ## 4.01
 
 A block above 8 MB (`-b16mb`) decodes through a pipe. srep does not record `-b`; 3.98 read the
